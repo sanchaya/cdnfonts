@@ -1,6 +1,7 @@
 {
   "name": "cdnfonts",
   "private": true,
+  "license": "AGPL-3.0",
   "type": "module",
   "scripts": {
     "build": "node build.js",
