@@ -1,0 +1,8 @@
+{
+  "name": "cdnfonts",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "account_id": "0c736350e33eb09ae2b2797c072cb346",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "cdnfonts.sanchaya.net", "custom_domain": true }]
+}
