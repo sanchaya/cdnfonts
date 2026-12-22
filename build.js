@@ -15,6 +15,7 @@ const WEIGHTS = { thin: 100, extralight: 200, light: 300, regular: 400, medium: 
 fs.rmSync('public', { recursive: true, force: true })
 const registry = []
 fs.mkdirSync('public/img', { recursive: true })
+fs.copyFileSync('social.png', 'public/img/social.png') // 1200x630 link-preview card
 for (const f of ['app-icon-light.png', 'app-icon-dark.png', 'favicon-32x32.png']) fs.copyFileSync(path.join(REPO, 'static/img', f), path.join('public/img', f))
 for (const [key, m] of Object.entries(meta)) {
   if (m.cdn !== true) continue
@@ -73,6 +74,13 @@ ${min !== max ? `<label>Weight <input type="range" min="${min}" max="${max}" val
 fs.writeFileSync('public/index.html', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanchaya Kannada Font CDN — free web fonts</title>
+<link rel="canonical" href="${HOST}/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ಫಾಂಟ್ಸ್ ಸಂಚಯ">
+<meta property="og:title" content="Sanchaya Kannada Font CDN — free web fonts">
+<meta property="og:description" content="Use Sanchaya's open-source Kannada fonts on your website with one CSS link.">
+<meta property="og:url" content="${HOST}/">
+<meta property="og:image" content="${HOST}/img/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sanchaya Kannada Font CDN">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Use Sanchaya's open-source Kannada fonts on your website with one CSS link.">
 <link href="/css2?${registry.map(f => 'family=' + query(f)).join('&amp;')}" rel="stylesheet">
 <link rel="icon" type="image/png" href="/img/favicon-32x32.png">
