@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--border);text-align:center;padding:20px 15px;fo
 <div class="toolbar"><input type="text" id="t" aria-label="Preview text" placeholder="Type something… ನಿಮ್ಮ ಪಠ್ಯವನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ"></div>
 <div class="grid">
 ${cards}
-</div></main><footer><a href="https://fonts.sanchaya.net">Kannada Fonts</a> · <a href="https://sanchaya.org">Sanchaya</a> · <a href="https://sanchifoundation.org">Sanchi Foundation</a> · <a href="https://converter.sanchaya.net">Nudi → Unicode Converter</a></footer><script>
+</div></main><footer><a href="https://fonts.sanchaya.net">Kannada Fonts</a> · <a href="https://sanchaya.org">Sanchaya</a> · <a href="https://sanchifoundation.org">Sanchi Foundation</a> · <a href="https://converter.sanchaya.net">Nudi → Unicode Converter</a> · <a href="https://kittel.sanchaya.net">Kittel</a> · <a href="https://ocr.sanchaya.net">Kannada OCR</a></footer><script>
 const samples=[...document.querySelectorAll('.sample')],original=samples[0].textContent
 document.getElementById('t').oninput=e=>samples.forEach(s=>s.textContent=e.target.value||original)
 document.querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>r.closest('section').querySelector('.sample').style.fontWeight=r.value)
