@@ -1,10 +1,10 @@
-The code in this repository (Express server, views, CSS, JS, and build tooling)
+The code in this repository (Cloudflare Worker, preview page and build tooling)
 is licensed under the GNU Affero General Public License v3.0 below.
 
 Font files (*.ttf, *.otf, *.woff, *.woff2) are NOT covered by this license.
 Each font file is governed by its own individual license (typically SIL Open
 Font License 1.1 or as specified in the font's metadata/source). Refer to
-fontMetadata.json or individual font repositories for details.
+fontMetadata.json in sanchaya/fonts or individual font repositories for details.
 
                     GNU AFFERO GENERAL PUBLIC LICENSE
                        Version 3, 19 November 2007
