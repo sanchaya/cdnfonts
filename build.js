@@ -22,10 +22,13 @@ for (const [key, m] of Object.entries(meta)) {
   if (!fonts[key]) throw new Error(`${key}: flagged cdn but not in fonts.json`)
   const dir = [key, key.replace(/-/g, '_'), key.replace(/-/g, ' ')].map(x => path.join(REPO, 'static/Fonts', x)).find(fs.existsSync)
   if (!dir) throw new Error(`${key}: font folder not found`)
-  const sources = walk(dir).filter(f => /\.ttf$/i.test(f))
+  const all = walk(dir).filter(f => fs.statSync(f).size), ttf = all.filter(f => /\.ttf$/i.test(f))
+  const sources = ttf.length ? ttf : all.filter(f => /\.otf$/i.test(f))
   const variable = sources.filter(f => /variable/i.test(path.basename(f)))
-  const picked = variable.length ? variable : sources
-  if (!picked.length) throw new Error(`${key}: no .ttf file`)
+  // shortcut: upright, non-UI faces only; add italics here and in src/css.js when someone asks for them
+  const upright = sources.filter(f => !/italic|UI-/i.test(path.basename(f)))
+  const picked = variable.length ? variable : [...new Map(upright.map(f => [path.basename(f), f])).values()] // same file kept twice in a folder
+  if (!picked.length) throw new Error(`${key}: no .ttf or .otf file`)
   const name = m.cdnName || fonts[key].family
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   const faces = []
